@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Notes</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">DN</div>
+          <div>
+            <h1>Daily Notes</h1>
+            <p>事项与随笔</p>
+          </div>
+        </div>
+
+        <button class="primary-action" id="newEntryButton" type="button">新建记录</button>
+
+        <nav class="nav-list" aria-label="视图">
+          <button class="nav-item active" data-filter="all" type="button">
+            <span>全部</span>
+            <strong id="countAll">0</strong>
+          </button>
+          <button class="nav-item" data-filter="task" type="button">
+            <span>事项</span>
+            <strong id="countTasks">0</strong>
+          </button>
+          <button class="nav-item" data-filter="note" type="button">
+            <span>随笔</span>
+            <strong id="countNotes">0</strong>
+          </button>
+          <button class="nav-item" data-filter="done" type="button">
+            <span>已完成</span>
+            <strong id="countDone">0</strong>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <section class="list-pane" aria-label="记录列表">
+          <div class="toolbar">
+            <div class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" placeholder="搜索标题、内容或标签" />
+            </div>
+            <select id="sortSelect" aria-label="排序">
+              <option value="updated">最近更新</option>
+              <option value="created">创建时间</option>
+              <option value="title">标题</option>
+            </select>
+          </div>
+          <div class="entry-list" id="entryList"></div>
+        </section>
+
+        <section class="editor-pane" aria-label="编辑记录">
+          <div class="editor-empty" id="emptyState">
+            <h2>今天想记点什么？</h2>
+            <p>创建一个事项，或者写一段随笔。所有内容会自动保存在本机浏览器。</p>
+          </div>
+
+          <form class="editor hidden" id="editorForm">
+            <div class="editor-topbar">
+              <div class="segmented" role="group" aria-label="类型">
+                <button class="segment active" data-kind="task" type="button">事项</button>
+                <button class="segment" data-kind="note" type="button">随笔</button>
+              </div>
+              <div class="editor-actions">
+                <label class="done-toggle" id="doneToggle">
+                  <input id="doneInput" type="checkbox" />
+                  <span>完成</span>
+                </label>
+                <button class="danger-action" id="deleteButton" type="button">删除</button>
+              </div>
+            </div>
+
+            <input class="title-input" id="titleInput" type="text" placeholder="标题" maxlength="80" />
+
+            <div class="meta-grid">
+              <label>
+                <span>日期</span>
+                <input id="dateInput" type="date" />
+              </label>
+              <label>
+                <span>标签</span>
+                <input id="tagsInput" type="text" placeholder="工作, 生活, 灵感" />
+              </label>
+              <label>
+                <span>优先级</span>
+                <select id="priorityInput">
+                  <option value="normal">普通</option>
+                  <option value="high">重要</option>
+                  <option value="low">低</option>
+                </select>
+              </label>
+            </div>
+
+            <textarea id="bodyInput" placeholder="写下具体内容、想法或下一步行动"></textarea>
+
+            <footer class="editor-footer">
+              <span id="saveStatus">已保存</span>
+              <span id="updatedAt"></span>
+            </footer>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
